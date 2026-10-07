@@ -42,6 +42,10 @@
 
 ## Version History
 
+**Version 2.1.1**
+- AppLovin MAX 미디에이션 네이티브 어댑터 개선 (노출 집계 안정화, 이미지 로딩 개선)
+- MAX 어댑터 초기화 및 콜백 처리 안정화
+
 **Version 2.1.0**
 - Google AdMob 미디에이션 커스텀 이벤트 어댑터 SDK 포함 (배너 / 전면 / 네이티브)
   - 매체에서 어댑터를 직접 구현할 필요 없이 대시보드 등록만으로 연동 — [연동 가이드](./admob_custom_event.md)
@@ -236,7 +240,7 @@
 	2. 모듈의 build.gradle파일에 dependencies에 아래 항목을 추가합니다.
 	```gradle
     dependencies {
-        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.0'
+        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.1'
 	}
     ```
 ### 빌드 API 수준

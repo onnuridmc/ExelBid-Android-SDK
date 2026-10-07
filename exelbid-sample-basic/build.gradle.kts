@@ -44,7 +44,7 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
     // ExelBid 기본 연동은 이 의존성 하나로 충분하다
-    implementation("com.onnuridmc.exelbid:exelbid:2.1.0")
+    implementation("com.onnuridmc.exelbid:exelbid:2.1.1")
 
     // 광고 식별자(ADID) 수집용 — GMA(play-services-ads)를 쓰지 않는 앱은 직접 추가한다
     implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
