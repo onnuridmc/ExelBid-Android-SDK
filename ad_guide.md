@@ -153,6 +153,18 @@
       </activity>
       ```    
 
+3. 시작 사운드 설정 (v2.1.2 이상)
+
+    - 전면 비디오 광고는 기본적으로 **음소거 상태로 재생이 시작**됩니다.
+    - 플레이어 좌측 하단에 사운드 버튼이 기본 제공되며, 사용자가 버튼을 눌러 사운드를 켜고 끌 수 있습니다.
+    - 사운드가 켜진 상태로 시작하려면 광고 요청 전에 ``setMute(false)``를 설정합니다.
+      ```java
+      ExelBidInterstitial mExelbidInterstitial = new ExelBidInterstitial(this, mUnitId);
+      // 시작 사운드 설정. true(기본값): 음소거 시작, false: 사운드 온 시작
+      mExelbidInterstitial.setMute(false);
+      ```
+    - 사용자가 사운드를 변경하면 소재(VAST)에 포함된 `mute` / `unmute` 트래킹 이벤트가 전송됩니다.
+
 ## 네이티브
 1. 네이티브 광고 인스턴스를 생성합니다.
     ```java

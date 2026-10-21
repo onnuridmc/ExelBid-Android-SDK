@@ -42,6 +42,11 @@
 
 ## Version History
 
+**Version 2.1.2**
+- 전면 비디오 광고가 음소거 상태로 재생을 시작하도록 변경 (사운드 버튼 기본 제공)
+  - 사운드가 켜진 상태로 시작하려면 `setMute(false)`를 설정합니다 — [가이드](./ad_guide.md#전면-광고---비디오)
+- VAST `mute` / `unmute` 트래킹 이벤트 지원
+
 **Version 2.1.1**
 - AppLovin MAX 미디에이션 네이티브 어댑터 개선 (노출 집계 안정화, 이미지 로딩 개선)
 - MAX 어댑터 초기화 및 콜백 처리 안정화
@@ -240,7 +245,7 @@
 	2. 모듈의 build.gradle파일에 dependencies에 아래 항목을 추가합니다.
 	```gradle
     dependencies {
-        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.1'
+        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.2'
 	}
     ```
 ### 빌드 API 수준

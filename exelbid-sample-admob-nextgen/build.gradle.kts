@@ -30,7 +30,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
 
     // ExelBid SDK — AdMob 커스텀 이벤트 어댑터 포함 (2.1.0+)
-    implementation("com.onnuridmc.exelbid:exelbid:2.1.1")
+    implementation("com.onnuridmc.exelbid:exelbid:2.1.2")
 
     // GMA Next-Gen SDK. 레거시 play-services-ads 와 공존 불가하므로 이 모듈에는
     // 다른 광고 SDK를 추가하지 않는다. ExelBid SDK 는 play-services-ads 를
