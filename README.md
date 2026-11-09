@@ -42,6 +42,12 @@
 
 ## Version History
 
+**Version 2.1.3**
+- Android Gradle Plugin 9 대응: SDK가 매체 앱에 함께 배포하는 ProGuard(R8) 규칙에서 앱 전체에 적용되는 옵션(`-ignorewarnings`, `-keeppackagenames` 등)을 제거
+  - Android Studio 린트의 `GlobalOptionInConsumerRules` 경고가 더 이상 표시되지 않습니다
+  - 광고 동작 변경은 없습니다
+- 업데이트 후 릴리스 빌드에서 R8 `Missing class` 오류가 나면 [업데이트 안내](#v213-이상으로-업데이트할-때)를 참고하세요
+
 **Version 2.1.2**
 - 전면 비디오 광고가 음소거 상태로 재생을 시작하도록 변경 (사운드 버튼 기본 제공)
   - 사운드가 켜진 상태로 시작하려면 `setMute(false)`를 설정합니다 — [가이드](./ad_guide.md#전면-광고---비디오)
@@ -245,7 +251,7 @@
 	2. 모듈의 build.gradle파일에 dependencies에 아래 항목을 추가합니다.
 	```gradle
     dependencies {
-        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.2'
+        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.3'
 	}
     ```
 ### 빌드 API 수준
@@ -290,6 +296,35 @@
 -keepattributes SourceFile,LineNumberTable,InnerClasses
 -keep class com.onnuridmc.exelbid.** { *; }
 ```
+
+#### v2.1.3 이상으로 업데이트할 때
+
+v2.1.3부터 SDK가 배포하는 규칙에는 SDK 동작에 필요한 규칙만 들어 있고, 앱 전체에 적용되는 옵션은 포함하지 않습니다.
+
+- **R8 `Missing class` 오류**
+  v2.1.2 이하의 규칙에 포함된 `-ignorewarnings`는 앱에 함께 들어간 **다른 라이브러리**의 R8 경고까지 억제했습니다.
+  v2.1.3으로 업데이트하면 그동안 가려져 있던 경고가 드러나 릴리스 빌드가 아래 오류로 멈출 수 있습니다.
+
+  ```
+  ERROR: Missing classes detected while running R8. Please add the missing classes or apply
+  additional keep rules that are generated in .../build/outputs/mapping/release/missing_rules.txt.
+  ```
+
+  오류 메시지에 표시된 `missing_rules.txt`의 내용을 앱의 `proguard-rules.pro`에 추가한 뒤 다시 빌드하면 됩니다.
+  추가되는 규칙은 해당 클래스에 대한 경고만 억제하며, 앱 동작은 이전 버전과 같습니다.
+  이 저장소의 샘플에서는 Pangle·Audience Network SDK를 함께 쓸 때와, GMA 23.4.0을 compileSdk 34로 빌드할 때 이 오류가 확인되었습니다.
+  추가한 규칙은 [미디에이션 샘플](./exelbid-sample-mediation/proguard-rules.pro)과 [AdMob 샘플](./exelbid-sample-admob/proguard-rules.pro)의 `proguard-rules.pro`에서 볼 수 있습니다.
+  Android Gradle Plugin 9 이후 버전은 라이브러리가 배포한 `-ignorewarnings` 같은 옵션을 적용하지 않으므로,
+  v2.1.2 이하를 계속 사용하더라도 AGP를 올릴 때 같은 조치가 필요할 수 있습니다.
+
+- **패키지명 난독화와 줄 번호 정보**
+  SDK가 앱의 패키지명 난독화(`-keeppackagenames`)와 줄 번호 유지(`-keepattributes SourceFile,LineNumberTable`)에 더 이상 관여하지 않으며, 앱의 설정을 따릅니다.
+  크래시 스택트레이스에 줄 번호가 필요하면 앱의 `proguard-rules.pro`에 직접 추가하세요.
+  난독화된 스택트레이스는 빌드 시 생성되는 `mapping.txt`로 복원할 수 있습니다.
+
+  ```proguard
+  -keepattributes SourceFile,LineNumberTable
+  ```
 
 <br/>
 

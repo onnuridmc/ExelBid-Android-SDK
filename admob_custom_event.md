@@ -199,9 +199,9 @@ Permission 등 나머지 기본 설정은 [기본 가이드](./README.md)를 참
 
 어댑터 관련 규칙은 **추가로 작성하실 필요가 없습니다.** 어댑터는 클래스명으로 리플렉션 로딩되므로 난독화에서 제외되어야 하는데, 해당 규칙이 Exelbid SDK의 consumer ProGuard 설정에 포함되어 배포됩니다.
 
-> **참고**: Exelbid SDK의 consumer 규칙에는 어댑터 keep 외에 `-ignorewarnings`, `-keeppackagenames`,
-> `-keepattributes SourceFile,LineNumberTable` 같은 전역 옵션도 함께 들어 있습니다.
-> 매체 앱의 R8 경고가 억제되고 패키지명 난독화가 비활성화되는 영향이 있습니다.
+> **참고**: v2.1.3부터 Exelbid SDK의 consumer 규칙에는 어댑터 keep 등 SDK 동작에 필요한 규칙만 들어 있으며,
+> `-ignorewarnings`, `-keeppackagenames`처럼 앱 전체에 적용되는 옵션은 포함하지 않습니다.
+> v2.1.3으로 업데이트한 뒤 릴리스 빌드에서 R8 `Missing class` 오류가 나면 [프로가드 설정](./README.md#v213-이상으로-업데이트할-때)을 참고하세요.
 
 ---
 

@@ -26,6 +26,10 @@
 -keep class com.facebook.ads.** { *; }
 -keeppackagenames com.facebook.*
 -keep class com.facebook.** { *; }
+# Audience Network가 참조하지만 배포물에 없는 클래스.
+# R8 Missing class 오류 시 AGP가 생성하는 missing_rules.txt의 내용이다.
+-dontwarn com.facebook.infer.annotation.Nullsafe$Mode
+-dontwarn com.facebook.infer.annotation.Nullsafe
 
 # Kakao AdFit
 -keep class com.kakao.adfit.** { *; }
@@ -37,6 +41,30 @@
 # Pangle
 -keep class com.bytedance.sdk.** { *; }
 -keep class com.pgl.** { *; }
+# Pangle이 참조하지만 배포물에 없는 클래스.
+# R8 Missing class 오류 시 AGP가 생성하는 missing_rules.txt의 내용이다.
+-dontwarn com.bytedance.JProtect
+-dontwarn com.bytedance.component.sdk.annotation.AnyThread
+-dontwarn com.bytedance.component.sdk.annotation.CallSuper
+-dontwarn com.bytedance.component.sdk.annotation.ColorInt
+-dontwarn com.bytedance.component.sdk.annotation.FloatRange
+-dontwarn com.bytedance.component.sdk.annotation.IntRange
+-dontwarn com.bytedance.component.sdk.annotation.MainThread
+-dontwarn com.bytedance.component.sdk.annotation.RawRes
+-dontwarn com.bytedance.component.sdk.annotation.RequiresApi
+-dontwarn com.bytedance.component.sdk.annotation.RestrictTo$Scope
+-dontwarn com.bytedance.component.sdk.annotation.RestrictTo
+-dontwarn com.bytedance.component.sdk.annotation.UiThread
+-dontwarn com.bytedance.component.sdk.annotation.WorkerThread
+-dontwarn com.bytedance.sdk.component.uchain.action.EventChainAction$Builder
+-dontwarn com.bytedance.sdk.component.uchain.action.EventChainAction
+-dontwarn com.bytedance.sdk.component.uchain.listener.ICustomRouter
+-dontwarn com.bytedance.sdk.component.uchain.listener.IEventChainLifeCycleListener
+-dontwarn com.bytedance.sdk.openadsdk.ats.ATS
+-dontwarn com.bytedance.sdk.openadsdk.ats.ATSApi
+-dontwarn com.bytedance.sdk.openadsdk.ats.ATSMethod
+-dontwarn com.bytedance.sdk.openadsdk.core.model.NetExtParams$RenderType
+-dontwarn com.bytedance.sdk.openadsdk.core.settings.TTSdkSettings$FETCH_REQUEST_SOURCE
 
 # TNK Factory
 -keep class com.tnkfactory.** { *; }

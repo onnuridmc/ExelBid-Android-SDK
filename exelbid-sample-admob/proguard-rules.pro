@@ -14,3 +14,8 @@
 
 # Google Mobile Ads SDK
 -keep class com.google.android.gms.ads.** { *; }
+
+# GMA가 참조하지만 샘플의 compileSdk(34)에는 없는 Android 15(API 35) 클래스.
+# R8 Missing class 오류 시 AGP가 생성하는 missing_rules.txt의 내용이다.
+-dontwarn android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener
+-dontwarn android.media.LoudnessCodecController

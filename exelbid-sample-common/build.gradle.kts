@@ -27,5 +27,5 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
 
     // ExelBid SDK — 공용 다이얼로그가 ExelBidInterstitialDialog/ExelBidNativeDialog를 상속
-    implementation("com.onnuridmc.exelbid:exelbid:2.1.2")
+    implementation("com.onnuridmc.exelbid:exelbid:2.1.3")
 }
