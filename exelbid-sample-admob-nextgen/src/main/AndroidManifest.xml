@@ -11,7 +11,9 @@
         android:usesCleartextTraffic="true">
 
         <!-- Next-Gen SDK는 AdMob 앱 ID를 매니페스트 meta-data가 아니라
-             MobileAds.initialize()의 InitializationConfig로 코드에서 전달한다. -->
+             MobileAds.initialize()의 InitializationConfig로 코드에서 전달한다.
+             동의 메시지(UMP) SDK를 함께 쓰는 앱은 같은 앱 ID를
+             com.google.android.gms.ads.APPLICATION_ID meta-data로도 선언해야 한다(Google 안내). -->
 
         <activity
             android:name=".NextGenMainActivity"

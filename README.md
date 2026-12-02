@@ -14,7 +14,7 @@
 - [Exelbid Mediation](./mediation_guide.md)
 - 타 미디에이션에 Exelbid 연동하기
   - [Google AdMob (Custom Event)](./admob_custom_event.md)
-  - [AppLovin MAX (Custom Network) — 레거시, SDK 1.7.x 전용](./applovin_custom_network.md)
+  - [AppLovin MAX (Custom Network)](./applovin_custom_network.md)
 - [Motiv Partners](./mp_guide.md)
 
 ## 샘플 모듈 안내
@@ -41,6 +41,15 @@
 > 한 기기에 동시 설치할 수 있습니다.
 
 ## Version History
+
+**Version 2.1.4**
+- R8(코드 축소)을 적용한 릴리스 빌드에서 광고 식별자(ADID)를 수집하지 못하던 문제 수정
+  - SDK가 광고 식별자 조회에 사용하는 Google Play 서비스 메서드의 keep 규칙을 SDK에 포함했습니다
+  - v2.1.3 이하에서는 앱의 R8이 이 메서드를 제거하거나 이름을 바꾸면 광고 식별자 대신 Android ID로 광고를 요청했습니다. 앱의 R8 설정과 함께 쓰는 라이브러리의 규칙에 따라 발생 여부가 달라집니다
+  - v2.1.4는 앱에서 추가할 규칙이 없습니다. v2.1.3 이하를 계속 사용한다면 [광고 식별자 keep 규칙](#v213-이하-사용-시-광고-식별자-keep-규칙)을 추가하세요
+- 광고 식별자 권한(`com.google.android.gms.permission.AD_ID`)을 SDK 매니페스트에 선언
+  - 앱의 병합 매니페스트에 이 권한이 포함됩니다. Google Play Console의 광고 ID 선언이 "사용함"으로 되어 있는지 확인하세요
+  - targetSdk 33 이상 앱에서 이 권한이 없으면 Android 13 이상 기기의 광고 식별자가 0으로 반환됩니다
 
 **Version 2.1.3**
 - Android Gradle Plugin 9 대응: SDK가 매체 앱에 함께 배포하는 ProGuard(R8) 규칙에서 앱 전체에 적용되는 옵션(`-ignorewarnings`, `-keeppackagenames` 등)을 제거
@@ -251,7 +260,7 @@
 	2. 모듈의 build.gradle파일에 dependencies에 아래 항목을 추가합니다.
 	```gradle
     dependencies {
-        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.3'
+        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.4'
 	}
     ```
 ### 빌드 API 수준
@@ -281,21 +290,35 @@
 
 ### 프로가드 설정
 
-> **v1.9.8.1 이상에서는 아래 규칙을 직접 추가하실 필요가 없습니다.**
-> Exelbid SDK가 consumer ProGuard 규칙으로 함께 배포하므로 자동 적용됩니다.
-> 아래 내용은 구버전 사용 시 참고용입니다.
+> **v2.1.4 이상에서는 앱에 규칙을 추가하실 필요가 없습니다.**
+> Exelbid SDK가 동작에 필요한 규칙을 consumer ProGuard 규칙으로 함께 배포하므로 자동 적용됩니다.
+
+#### v2.1.3 이하 사용 시 광고 식별자 keep 규칙
+
+v2.1.3 이하는 광고 식별자(ADID) 조회에 필요한 규칙이 SDK에 들어 있지 않습니다.
+R8(코드 축소)을 적용한 릴리스 빌드에서 앱이나 다른 라이브러리의 규칙이 해당 Google Play 서비스 메서드를 보존하지 않으면,
+광고 식별자 대신 Android ID로 광고를 요청하게 됩니다.
+v2.1.4 이상으로 업데이트하시거나, 업데이트 전까지 아래 규칙을 앱의 `proguard-rules.pro`에 추가하세요.
+v2.1.4로 업데이트한 뒤에 남아 있어도 문제없습니다.
 
 ```proguard
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient{public *;}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info{public *;}
--keep class com.google.android.gms.common.api.GoogleApiClient { public *; }
--keep class com.google.android.gms.common.api.GoogleApiClient$* {public *;}
--keep class com.google.android.gms.location.LocationServices {public *;}
--keep class com.google.android.gms.location.FusedLocationProviderApi {public *;}
-
--keepattributes SourceFile,LineNumberTable,InnerClasses
--keep class com.onnuridmc.exelbid.** { *; }
+-keep class com.google.android.gms.common.GoogleApiAvailabilityLight {
+    public static com.google.android.gms.common.GoogleApiAvailabilityLight getInstance();
+    public int isGooglePlayServicesAvailable(android.content.Context);
+}
+-keep class com.google.android.gms.common.GooglePlayServicesUtil {
+    public static int isGooglePlayServicesAvailable(android.content.Context);
+}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {
+    public static com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context);
+}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {
+    public java.lang.String getId();
+    public boolean isLimitAdTrackingEnabled();
+}
 ```
+
+v1.9.8.1 미만은 SDK 클래스 규칙(`-keep class com.onnuridmc.exelbid.** { *; }`)도 함께 추가해야 합니다.
 
 #### v2.1.3 이상으로 업데이트할 때
 
@@ -351,7 +374,8 @@ MetaData와 com.onnuridmc.exelbid.common.ExelBidActivity를 AndroidManifest.xml�
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-  // 구글 정책(2022.03.15 발표)에 따라 대상 API 수준을 32(Android 13)로 업데이트하는 앱은 다음과 같이 매니페스트 파일에서 Google Play 서비스 일반 권한을 선언해야 합니다.(정책 적용 2022년 말 예정)
+  // 광고 식별자 권한. 대상 API 수준 33(Android 13) 이상 앱에서 이 권한이 없으면 광고 식별자가 0으로 반환됩니다.
+  // v2.1.4 이상은 SDK 매니페스트에 선언되어 있어 추가하지 않아도 됩니다. v2.1.3 이하는 직접 선언하세요.
   <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
   ```
 

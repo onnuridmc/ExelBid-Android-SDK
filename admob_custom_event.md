@@ -27,10 +27,11 @@ Google AdMob 미디에이션 워터폴에 Exelbid를 광고 소스로 추가하�
 |---|---|
 | Exelbid SDK | **2.1.0 이상** |
 | Google Mobile Ads SDK (레거시, `play-services-ads`) | **22.6.0 이상** |
-| GMA Next-Gen SDK (`ads-mobile-sdk`) | **1.4.0 검증 완료** — [상세](#gma-next-gen-sdk-지원) |
+| GMA Next-Gen SDK (`ads-mobile-sdk`) | **1.4.0, 1.6.0 검증 완료** — [상세](#gma-next-gen-sdk-지원) |
 | 지원 광고 형식 | 배너, 전면광고, 네이티브 광고 고급형 |
 | 미지원 광고 형식 | 보상형, 보상형 전면, 앱 오프닝 |
 | 미디에이션 방식 | 폭포식(워터폴). 입찰(비딩)은 지원하지 않습니다 |
+| Google Ad Manager 미디에이션 | 검증하지 않았습니다. 본 가이드는 AdMob 미디에이션 기준입니다 |
 
 미지원 형식으로 요청이 들어오면 어댑터가 즉시 실패를 반환하여 AdMob이 워터폴의 다음 소스로 넘어갑니다.
 
@@ -50,8 +51,10 @@ Exelbid SDK 자체의 `minSdk`는 **21**입니다.
 ### 검증 범위
 
 - 어댑터는 GMA **25.4.0** 기준으로 컴파일하되, **22.6.0부터 존재하는 API만** 사용합니다.
-- 실기기 동작 검증은 GMA(레거시) **22.6.0** 환경(Android 14, R8 적용 release 빌드)에서 수행했습니다.
-- **GMA Next-Gen SDK 1.4.0** 환경에서도 배너/전면/네이티브 3형식의 낙찰·렌더·노출 집계를 실기기로 검증했습니다.
+- 실기기 동작 검증은 GMA(레거시) **22.6.0** 환경(Android 14, R8 적용 release 빌드)에서 수행했으며,
+  **23.4.0**과 최신 **25.5.0**에서도 배너/전면/네이티브 3형식의 낙찰을 확인했습니다.
+- **GMA Next-Gen SDK 1.4.0** 환경에서도 배너/전면/네이티브 3형식의 낙찰·렌더·노출 집계를 실기기로 검증했으며,
+  최신 **1.6.0**에서도 3형식의 낙찰을 확인했습니다.
 
 ---
 
@@ -143,7 +146,7 @@ repositories {
 
 dependencies {
     // Exelbid SDK (AdMob 커스텀 이벤트 어댑터 포함)
-    implementation 'com.onnuridmc.exelbid:exelbid:2.1.0'
+    implementation 'com.onnuridmc.exelbid:exelbid:2.1.4'
 
     // Google Mobile Ads SDK — 매체에서 직접 추가해야 합니다
     implementation 'com.google.android.gms:play-services-ads:22.6.0'
@@ -172,6 +175,14 @@ AdMob 앱 ID는 기본 AdMob 연동에서 이미 선언되어 있을 값입니�
     android:name="com.google.android.gms.ads.APPLICATION_ID"
     android:value="ca-app-pub-0000000000000000~0000000000" />
 ```
+
+> **AdMob 앱 ID가 없으면 앱이 시작하자마자 종료됩니다** (`Missing application ID`).
+>
+> 같은 앱에서 **Google Ad Manager 광고를 함께 쓰는 경우**에도 AdMob 앱 ID를 그대로 두면 됩니다.
+> Ad Manager 광고는 `AdManagerAdRequest`와 Ad Manager 광고 단위(`/네트워크코드/...`)로 요청하며,
+> `com.google.android.gms.ads.AD_MANAGER_APP` 설정은 필요하지 않습니다.
+> AdMob 앱 ID를 빼고 이 설정만 두면 앱이 시작할 때 종료됩니다.
+> Ad Manager 광고를 함께 써도 Exelbid 미디에이션 동작에는 영향이 없습니다.
 
 Exelbid Activity는 **매체 앱에서 직접 선언해야 합니다.** Exelbid SDK는 AAR에 Activity를 선언해 두지 않으며,
 **누락 시 전면 광고 표시 시점에 `ActivityNotFoundException`이 발생합니다.**
@@ -271,6 +282,8 @@ for (AdapterResponseInfo response : responseInfo.getAdapterResponses()) {
 
 | 증상 | 확인 사항 |
 |---|---|
+| 앱 시작 직후 강제 종료 (`Missing application ID`) | 매니페스트 **`APPLICATION_ID` 누락**. `AD_MANAGER_APP`만 선언한 경우도 해당 |
+| (Next-Gen) 모든 광고 요청이 `INVALID_REQUEST`로 실패 | `InitializationConfig`에 전달한 **앱 ID 누락 또는 형식 오류** (`ca-app-pub-...~...`) |
 | 전면 광고 표시 시 `ActivityNotFoundException` | **`ExelBidActivity` 매니페스트 선언 누락** |
 | 워터폴에 Exelbid가 나타나지 않음 | 대시보드 **Class Name 오타**. 미디에이션 그룹 미설정. 해당 광고 형식의 그룹 없음. 타겟팅에서 제외됨. eCPM이 낮아 순위에서 밀림 |
 | 워터폴에 있으나 계속 실패 | **Parameter(Exelbid 유닛 ID)** 오류. Exelbid 재고 없음(No Fill) |
@@ -305,7 +318,7 @@ Next-Gen SDK가 미디에이션 어댑터 API(`com.google.android.gms.ads.mediat
 
 | 항목 | 레거시 (`play-services-ads`) | Next-Gen (`ads-mobile-sdk`) |
 |---|---|---|
-| AdMob 앱 ID | AndroidManifest `meta-data` | 코드에서 `InitializationConfig.Builder(앱ID)` 로 전달 |
+| AdMob 앱 ID | AndroidManifest `meta-data` | 코드에서 `InitializationConfig.Builder(앱ID)` 로 전달. 동의 메시지(UMP)를 쓰는 앱은 매니페스트 `meta-data`에도 같은 앱 ID를 선언합니다 |
 | SDK 초기화 | 권장 (미호출 시 자동) | **필수** — 초기화 전 로드 시 예외 발생. 백그라운드 스레드 호출 권장 |
 | 요구 minSdk | GMA 버전에 따라 19~23 | **24** |
 | `play-services-ads` exclude | 해당 없음 | 일반 어댑터는 전역 exclude 필요하지만, **Exelbid SDK는 `compileOnly` 참조라 exclude 설정이 필요 없습니다** |
@@ -327,6 +340,9 @@ Next-Gen SDK **1.4.0** + Exelbid SDK **2.1.0** 조합으로 실기기(Android 14
 - 어댑터 초기화: 초기화 상태 맵에 `ExelBidCustomEvent : COMPLETE`
 - 배너 / 전면 / 네이티브: 워터폴 낙찰, 렌더링, 노출 집계 정상
 - Ad Inspector: Custom Event **Fill** 확인
+
+Exelbid SDK **2.1.3**에서도 Next-Gen **1.4.0**(release 빌드)과 최신 **1.6.0**으로 배너 / 전면 / 네이티브 낙찰을 다시 확인했습니다.
+앱 ID를 매니페스트 `meta-data`에 함께 선언한 경우에도 동작은 같았습니다.
 
 > **주의**: 레거시 SDK와 Next-Gen SDK는 한 앱에 공존할 수 없습니다(중복 클래스 충돌).
 > 다른 미디에이션 어댑터를 함께 쓰는 경우 해당 어댑터가 끌고 오는 `play-services-ads`를
