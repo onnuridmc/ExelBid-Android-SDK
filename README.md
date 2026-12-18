@@ -42,6 +42,9 @@
 
 ## Version History
 
+**Version 2.1.5**
+- 네이티브 광고 해제(`onDestroy()`) 처리 안정성 개선
+
 **Version 2.1.4**
 - R8(코드 축소)을 적용한 릴리스 빌드에서 광고 식별자(ADID)를 수집하지 못하던 문제 수정
   - SDK가 광고 식별자 조회에 사용하는 Google Play 서비스 메서드의 keep 규칙을 SDK에 포함했습니다
@@ -260,7 +263,7 @@
 	2. 모듈의 build.gradle파일에 dependencies에 아래 항목을 추가합니다.
 	```gradle
     dependencies {
-        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.4'
+        	implementation 'com.onnuridmc.exelbid:exelbid:2.1.5'
 	}
     ```
 ### 빌드 API 수준

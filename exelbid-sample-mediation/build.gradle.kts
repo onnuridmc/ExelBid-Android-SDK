@@ -57,7 +57,7 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
     // ExelBid SDK
-    implementation("com.onnuridmc.exelbid:exelbid:2.1.4")
+    implementation("com.onnuridmc.exelbid:exelbid:2.1.5")
 
     // Pangle 네이티브 아이콘 로딩에 사용
     implementation("com.github.bumptech.glide:glide:4.16.0")

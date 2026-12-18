@@ -146,7 +146,7 @@ repositories {
 
 dependencies {
     // Exelbid SDK (AdMob 커스텀 이벤트 어댑터 포함)
-    implementation 'com.onnuridmc.exelbid:exelbid:2.1.4'
+    implementation 'com.onnuridmc.exelbid:exelbid:2.1.5'
 
     // Google Mobile Ads SDK — 매체에서 직접 추가해야 합니다
     implementation 'com.google.android.gms:play-services-ads:22.6.0'

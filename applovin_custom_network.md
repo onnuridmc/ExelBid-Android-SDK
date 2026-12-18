@@ -41,7 +41,7 @@ AppLovin MAX 미디에이션 워터폴에 Exelbid를 커스텀 네트워크로 �
 
 ```gradle
 dependencies {
-    implementation 'com.onnuridmc.exelbid:exelbid:2.1.4'
+    implementation 'com.onnuridmc.exelbid:exelbid:2.1.5'
     // AppLovin (매체 앱에서 사용 중인 버전)
     implementation 'com.applovin:applovin-sdk:<version>'
 }

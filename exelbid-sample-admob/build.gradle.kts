@@ -43,7 +43,7 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
     // ExelBid SDK — 2.1.0부터 AdMob 커스텀 이벤트 어댑터(ExelBidCustomEvent) 포함
-    implementation("com.onnuridmc.exelbid:exelbid:2.1.4")
+    implementation("com.onnuridmc.exelbid:exelbid:2.1.5")
 
     // GMA 레거시 SDK. Next-Gen(ads-mobile-sdk)과 한 앱에 공존 불가 —
     // Next-Gen 샘플은 exelbid-sample-admob-nextgen 모듈 참조
